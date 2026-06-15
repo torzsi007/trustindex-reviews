@@ -1,0 +1,9 @@
+<span class="stars text-warning" aria-label="{{ rating }} csillag az 5-ből">
+    {% for i in 1..5 %}
+        {% if i <= rating %}
+            <span class="star filled">★</span>
+        {% else %}
+            <span class="star empty">☆</span>
+        {% endif %}
+    {% endfor %}
+</span>

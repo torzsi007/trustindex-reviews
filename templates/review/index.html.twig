@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Vélemények{% endblock %}
+
+{% block body %}
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h1 class="h4 mb-3">Új vélemény</h1>
+                    {{ form_start(form) }}
+                        {{ form_row(form.companyName) }}
+                        {{ form_row(form.rating) }}
+                        {{ form_row(form.reviewText) }}
+                        {{ form_row(form.authorEmail) }}
+                        {{ form_row(form.submit, { attr: { class: 'btn btn-primary w-100' } }) }}
+                    {{ form_end(form) }}
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+                <h1 class="h4 mb-0">Nyilvános vélemények</h1>
+                <form method="get" action="{{ path('review_index') }}" class="d-flex gap-2 search-form">
+                    <input
+                        type="search"
+                        name="q"
+                        value="{{ searchQuery }}"
+                        class="form-control form-control-sm"
+                        placeholder="Keresés cégnév alapján..."
+                        aria-label="Keresés cégnév alapján"
+                    >
+                    <button type="submit" class="btn btn-outline-primary btn-sm">Keresés</button>
+                    {% if searchQuery %}
+                        <a href="{{ path('review_index') }}" class="btn btn-outline-secondary btn-sm">Törlés</a>
+                    {% endif %}
+                </form>
+            </div>
+
+            {% if searchQuery %}
+                <p class="text-muted small mb-3">
+                    Találatok a(z) „{{ searchQuery }}” keresésre: {{ reviews|length }} db
+                </p>
+            {% endif %}
+
+            {% if reviews is empty %}
+                <div class="alert alert-light border">
+                    Még nincs vélemény{% if searchQuery %} a megadott keresésre{% endif %}.
+                </div>
+            {% else %}
+                <div class="list-group shadow-sm">
+                    {% for review in reviews %}
+                        <a href="{{ path('review_show', { id: review.id }) }}" class="list-group-item list-group-item-action">
+                            <div class="d-flex justify-content-between align-items-start gap-3">
+                                <div>
+                                    <h2 class="h6 mb-1">{{ review.companyName }}</h2>
+                                    {% include '_stars.html.twig' with { rating: review.rating } %}
+                                    <p class="mb-1 mt-2 text-secondary">
+                                        {{ review.reviewText|length > 160 ? review.reviewText|slice(0, 160) ~ '…' : review.reviewText }}
+                                    </p>
+                                </div>
+                                <small class="text-muted text-nowrap">{{ review.createdAt|date('Y.m.d H:i') }}</small>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}

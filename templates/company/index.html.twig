@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Cégstatisztika{% endblock %}
+
+{% block body %}
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="h3 mb-1">Cégstatisztika</h1>
+            <p class="text-muted mb-0">Átlagos értékelés szerint csökkenő sorrendben</p>
+        </div>
+        <span class="badge text-bg-primary rounded-pill">{{ companies|length }} cég</span>
+    </div>
+
+    {% if companies is not empty %}
+        <div class="row g-3 mb-4">
+            <div class="col-sm-4">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <div class="h3 mb-0">{{ summary.companyCount }}</div>
+                        <div class="text-muted small">cég</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <div class="h3 mb-0">{{ summary.reviewCount }}</div>
+                        <div class="text-muted small">összes vélemény</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-4">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <div class="h3 mb-0">{{ summary.averageRating }}</div>
+                        <div class="text-muted small">globális átlag</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+
+    {% if companies is empty %}
+        <div class="alert alert-light border">Még nincs elég adat a statisztikához.</div>
+    {% else %}
+        <div class="row g-3">
+            {% for company in companies %}
+                <div class="col-md-6">
+                    <div class="card h-100 shadow-sm company-card">
+                        <div class="card-body">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h2 class="h5 mb-0">{{ company.companyName }}</h2>
+                                <span class="badge text-bg-success">{{ company.averageRating }}</span>
+                            </div>
+
+                            <p class="text-muted small mb-3">{{ company.reviewCount }} vélemény</p>
+
+                            <div class="rating-bar" role="progressbar" aria-valuenow="{{ company.averageRating }}" aria-valuemin="0" aria-valuemax="5" aria-label="{{ company.companyName }} átlagos értékelése">
+                                <div class="rating-bar-fill" style="width: {{ (company.averageRating / 5 * 100)|round }}%"></div>
+                            </div>
+
+                            <a href="{{ path('review_index', { q: company.companyName }) }}" class="btn btn-sm btn-outline-primary mt-3">
+                                Vélemények megtekintése
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+{% endblock %}

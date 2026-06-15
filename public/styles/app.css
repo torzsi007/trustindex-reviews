@@ -1,0 +1,38 @@
+body {
+    background-color: #f8fafc;
+}
+
+.stars .star {
+    font-size: 1.1rem;
+    letter-spacing: 0.05rem;
+}
+
+.stars .empty {
+    color: #cbd5e1;
+}
+
+.search-form {
+    min-width: 260px;
+}
+
+.rating-bar {
+    height: 0.5rem;
+    background-color: #e2e8f0;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.rating-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #f59e0b, #fbbf24);
+    border-radius: 999px;
+}
+
+.company-card {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.company-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(15, 23, 42, 0.08) !important;
+}
